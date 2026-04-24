@@ -1,0 +1,116 @@
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 16px 32px;
+  background: var(--color-background);
+  border-bottom: 1px solid var(--color-border);
+
+  box-shadow: var(--shadow-sm);
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Logo */
+header a {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* NAVBAR */
+nav {
+  display: flex;
+  gap: 24px;
+}
+
+nav a {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+
+  position: relative;
+  transition: var(--transition-fast);
+}
+
+/* Hover underline animation */
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+
+  width: 0%;
+  height: 2px;
+  background: var(--color-primary);
+
+  transition: var(--transition-fast);
+}
+
+nav a:hover {
+  color: var(--color-primary);
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* RIGHT SIDE */
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Top links */
+aside .top {
+  display: flex;
+  gap: 16px;
+  justify-content: flex-end;
+}
+
+aside .top a {
+  font-size: 12px;
+  color: var(--color-text-light);
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+aside .top a:hover {
+  color: var(--color-primary);
+}
+
+/* Bottom icons */
+aside .bottom {
+  display: flex;
+  gap: 16px;
+  justify-content: flex-end;
+}
+
+aside .bottom i {
+  font-size: 16px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+
+  padding: 8px;
+  border-radius: 50%;
+  transition: var(--transition-fast);
+}
+
+aside .bottom i:hover {
+  color: var(--color-primary);
+  transition: 0.3s;
+}
+
+@media (max-width: 768px) {
+  nav {
+    display: none; /* 🚨 Navbar disappears on mobile */
+  }
+}
